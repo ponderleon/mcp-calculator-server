@@ -1,0 +1,42 @@
+server:
+  port: 8085
+
+spring:
+  ai:
+    # 配置mcp服务
+    mcp:
+      server:
+        # 开启MCP服务
+        enabled: true
+        # 配置MCP服务的基础URL
+        #base-url: /api
+        # 配置MCP服务的名称
+        name: calculator-mcp-server
+        # 配置MCP服务版本
+        version: 1.0.0
+        # 配置MCP服务是同步还是异步，sync为同步 async为异步
+        type: sync
+        # 配置MCP服务的SSE端点
+        sse-endpoint: /api/mcp/sse
+        # 配置MCP服务的SSE消息端点
+        sse-message-endpoint: /api/mcp/message
+        # 配置服务说明
+        instructions: "这是MCP计算器服务"
+        # 配置MCP服务的能力
+        capabilities:
+          # 配置是否启用工具
+          tool: true
+          # 配置是否启用提示词
+          prompt: false
+          # 配置是否启用资源
+          resource: false
+          # 配置是否启用补全
+          completion: false
+        # 配置MCP服务的工具变更通知
+        tool-change-notification: true
+        # 配置MCP服务的资源变更通知
+        resource-change-notification: false
+        # 配置MCP服务的提示词变更通知
+        prompt-change-notification: false
+
+
